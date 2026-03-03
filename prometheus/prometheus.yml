@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 5s       # scrape every 5 seconds
+  evaluation_interval: 5s
+
+scrape_configs:
+
+  # Scrape Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Scrape our Flask app metrics
+  - job_name: 'flask-app'
+    static_configs:
+      - targets: ['web:5000']   # 'web' = service name in docker-compose
+    metrics_path: '/metrics'
